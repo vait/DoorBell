@@ -1,18 +1,16 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System;
-using System.Device.Gpio;
+//using System.Device.Gpio;
 using System.Threading;
-using System.Threading.Tasks;
 
-namespace DoorBell.ViewModels;
+namespace DoorBell.Presentation.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
     const int bellPin = 17;
 
     private CancellationTokenSource _tokenSource = null;
-    private GpioController _controller;
+   // private GpioController _controller;
 
 
 
@@ -22,39 +20,51 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     public void Save()
     {
-        Console.WriteLine("start");
 
-        if (_tokenSource == null)
+        if (Greeting == "ring")
         {
-            _controller = new GpioController();
-            _tokenSource = new CancellationTokenSource();
-
-
-            Test(_tokenSource.Token).ContinueWith(x => { });
+            Greeting = "off";
         }
         else
         {
-            _tokenSource.Cancel();
-            _tokenSource.Dispose();
-            _tokenSource = null;
-
-
-            _controller.UnregisterCallbackForPinValueChangedEvent(
-                bellPin,
-                OnBellPressed
-            );
-
-            _controller.ClosePin(bellPin);
-            _controller.Dispose();
-
-            _controller = null;
+            Greeting = "ring";
         }
 
 
-        // Логика при нажатии
+
+        /*  Console.WriteLine("start");
+
+          if (_tokenSource == null)
+          {
+              _controller = new GpioController();
+              _tokenSource = new CancellationTokenSource();
+
+
+              Test(_tokenSource.Token).ContinueWith(x => { });
+          }
+          else
+          {
+              _tokenSource.Cancel();
+              _tokenSource.Dispose();
+              _tokenSource = null;
+
+
+              _controller.UnregisterCallbackForPinValueChangedEvent(
+                  bellPin,
+                  OnBellPressed
+              );
+
+              _controller.ClosePin(bellPin);
+              _controller.Dispose();
+
+              _controller = null;
+          }
+
+
+          // Логика при нажатии*/
     }
 
-    private async Task Test(CancellationToken ct)
+   /* private async Task Test(CancellationToken ct)
     {
         // Номер GPIO (физический пин 11)
 
@@ -91,7 +101,7 @@ public partial class MainViewModel : ViewModelBase
 
                 Console.WriteLine("Reset");
             }*/
-            _controller.RegisterCallbackForPinValueChangedEvent(
+       /*     _controller.RegisterCallbackForPinValueChangedEvent(
                 bellPin,
                 PinEventTypes.Falling,
                 OnBellPressed
@@ -128,10 +138,10 @@ public partial class MainViewModel : ViewModelBase
     if ((now - _lastPress).TotalMilliseconds < 200)
         return;*/
 
-        Greeting = "off";
+     /*   Greeting = "off";
 
         Console.WriteLine();
         Console.WriteLine();
         Console.WriteLine();
-    }
+    }*/
 }

@@ -1,10 +1,10 @@
 ﻿using Avalonia.Controls;
 
-namespace DoorBell.Views;
+namespace DoorBell.Presentation.Views;
 
-public partial class MainWindow : Window
+public partial class DevelopingWindow : Window
 {
-    public MainWindow()
+    public DevelopingWindow()
     {
         InitializeComponent();
     }

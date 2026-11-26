@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace DoorBell.ViewModels;
+namespace DoorBell.Presentation.ViewModels;
 
 public abstract class ViewModelBase : ObservableObject
 {
