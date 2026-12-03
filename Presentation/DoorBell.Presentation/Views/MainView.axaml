@@ -5,7 +5,9 @@
              xmlns:vm="using:DoorBell.Presentation.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="vm:MainViewModel"
-             x:Class="DoorBell.Presentation.Views.MainView" Background="Gray">
+             x:Class="DoorBell.Presentation.Views.MainView" Background="Gray"
+             Loaded="UserControl_Loaded"
+             >
         <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
@@ -20,6 +22,13 @@
             HorizontalAlignment="Center"
             VerticalAlignment="Center">
         Press Me!
+        </Button>
+
+
+        <Button HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Command="{Binding Close}">
+            Close
         </Button>
     </StackPanel>
 </UserControl>

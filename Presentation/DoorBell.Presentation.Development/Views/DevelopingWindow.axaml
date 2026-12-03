@@ -3,9 +3,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="using:DoorBell.Presentation.Views"
-        xmlns:vm="using:DoorBell.Presentation.ViewModels"
+        xmlns:vm="using:DoorBell.Presentation.Development.ViewModels"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="DoorBell.Presentation.Views.DevelopingWindow"
+        x:Class="DoorBell.Presentation.Development.Views.DevelopingWindow"
         x:DataType="vm:DevelopingViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="DoorBell">
@@ -13,9 +13,9 @@
             <views:MainView/>
             <!-- 2. ВЕРХНИЙ СЛОЙ: Прозрачный слой того же размера -->
             <!-- Background не задан (null) — это главное условие для пропуска кликов! -->
-            <Grid  RowDefinitions="Auto,Auto,Auto" Background="{Binding ScreenBackground}">
-                <Button Content="WakeUp"
-                        Command="{Binding WakeUpCommand}"
+            <Grid  RowDefinitions="Auto,Auto,Auto,Auto,Auto" >
+                <Button Content="TouchScreen"
+                        Command="{Binding TouchScreen}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Top"
                         Margin="10"
@@ -36,6 +36,12 @@
                         VerticalAlignment="Top"
                         Margin="10"
                         Grid.Row="2"
+                        />
+                <Label Content="{Binding CurrentState}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="10"
+                        Grid.Row="3"
                         />
             </Grid>
         </Panel>

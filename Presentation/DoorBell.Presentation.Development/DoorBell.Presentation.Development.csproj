@@ -2,15 +2,12 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
   </PropertyGroup>
 
-
-
   <ItemGroup>
-    <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Include="Assets\avalonia-logo.ico" />
   </ItemGroup>
 
 
@@ -23,11 +20,17 @@
 
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Infrastructure\DoorBell.Infrastructure.Hardware\DoorBell.Infrastructure.Hardware.csproj" />
+    <ProjectReference Include="..\DoorBell.Presentation\DoorBell.Presentation.csproj" />
+  </ItemGroup>
+
+
+  <ItemGroup>
     <Compile Update="Views\DevelopingWindow.axaml.cs">
       <DependentUpon>DevelopingWindow.axaml</DependentUpon>
     </Compile>
-    <Compile Update="Views\MainWindow.axaml.cs">
-      <DependentUpon>MainWindow.axaml</DependentUpon>
+    <Compile Update="Views\DevelopingWindow.axaml.cs">
+      <DependentUpon>DevelopingWindow.axaml</DependentUpon>
     </Compile>
   </ItemGroup>
 

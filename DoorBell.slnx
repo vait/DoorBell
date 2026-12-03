@@ -3,10 +3,14 @@
     <Project Path="Infrastructure/DoorBell.Infrastructure/DoorBell.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/Infrastructure/Hardware/">
+    <Project Path="Infrastructure/DoorBell.Infrastructure.Development/DoorBell.Infrastructure.Development.csproj" Id="35d4f488-da37-4f44-a4ad-c2535c902220" />
     <Project Path="Infrastructure/DoorBell.Infrastructure.Hardware/DoorBell.Infrastructure.Hardware.csproj" Id="9a7267d1-885a-45f0-92fe-bd0947f9e305" />
     <Project Path="Infrastructure/DoorBell.Infrastructure.RaspberryPi/DoorBell.Infrastructure.RaspberryPi.csproj" Id="e42ffa28-b4b7-4e64-9b6b-ea492f8bcdd9" />
-    <Project Path="Infrastructure/DoorBell.Infrastructure.Windows/DoorBell.Infrastructure.Windows.csproj" Id="35d4f488-da37-4f44-a4ad-c2535c902220" />
   </Folder>
-  <Project Path="DoorBell.Presentation/DoorBell.Presentation.csproj" Id="1fa67ea7-be4e-4735-96da-598c8219c045" />
+  <Folder Name="/Presentation/">
+    <Project Path="Presentation/DoorBell.Presentation.Development/DoorBell.Presentation.Development.csproj" Id="498d8fc9-0b40-4815-8f6a-9d6b28e9d251" />
+    <Project Path="Presentation/DoorBell.Presentation.RaspberryPi/DoorBell.Presentation.RaspberryPi.csproj" />
+    <Project Path="Presentation/DoorBell.Presentation/DoorBell.Presentation.csproj" Id="89e4985b-dd07-480a-9f22-b1020d0d2ff8" />
+  </Folder>
   <Project Path="DoorBell/DoorBell.csproj" />
 </Solution>
